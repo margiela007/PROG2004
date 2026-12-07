@@ -1,0 +1,11 @@
+PARK,Corrupted Park
+QUEUE,1099,Orphan Guest,30,General Admission,170
+ATTRACTION,RIDE,R-40,Broken Ride,Coaster
+ATTRACTION,SHOW,S-40,Broken Show,Troupe
+ATTRACTION,RIDE,R-41,Working Ride,Coaster,2
+OPERATOR,3001,Sam Lee,34,Ride Operator
+QUEUE,1001,Alice Chen,22,General Admission,165
+QUEUE,oops
+HISTORY,1002,Ben Okafor,25,Student,178
+ALIEN,unknown record
+QUEUE,1003,Chloe Martin,not-a-number,General Admission,170

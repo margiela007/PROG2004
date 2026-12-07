@@ -1,0 +1,277 @@
+
+==================================================================
+PART 1 - Modelling the park's people
+==================================================================
+Staff created:
+  Staff[id=3001, name=Sam Lee, age=34, role=Ride Operator, shift=Day]
+  Staff[id=3002, name=Priya Nair, age=29, role=Show Host, shift=Evening]
+Visitors created (Alice and Chloe used the short constructor, which supplies a default ticket type):
+  Visitor[id=1001, name=Alice Chen, age=22, ticket=General Admission, height=not recorded]
+  Visitor[id=1002, name=Ben Okafor, age=19, ticket=Student, height=178cm]
+  Visitor[id=1003, name=Chloe Martin, age=27, ticket=General Admission, height=not recorded]
+  Visitor[id=1004, name=Dev Patel, age=35, ticket=General Admission, height=not recorded]
+  Visitor[id=1005, name=Ella Wong, age=19, ticket=General Admission, height=not recorded]
+Every person describes their own role (polymorphic call):
+  Sam Lee -> Ride Operator working the Day shift
+  Priya Nair -> Show Host working the Evening shift
+  Alice Chen -> visitor enjoying the park with a General Admission ticket
+  Ben Okafor -> visitor enjoying the park with a Student ticket
+  Chloe Martin -> visitor enjoying the park with a General Admission ticket
+  Dev Patel -> visitor enjoying the park with a General Admission ticket
+  Ella Wong -> visitor enjoying the park with a General Admission ticket
+Visitors ordered by age:
+  Ben Okafor - age 19
+  Ella Wong - age 19
+  Alice Chen - age 22
+  Chloe Martin - age 27
+  Dev Patel - age 35
+Same identifier means same person: alice.equals(aliceAgain) = true
+Invalid visitor rejected: id must contain digits only, but was: 10A1
+Missing argument rejected: id must not be null
+
+==================================================================
+PART 2 - Modelling the park's attractions and their capabilities
+==================================================================
+Attractions and facilities created:
+  Ride[id=R-01, name=Thunder Coaster, visitorsPerCycle=2, type=Roller Coaster]
+  Show[id=S-01, name=Starlight Parade, visitorsPerCycle=3, performer=The Star Troupe, duration=25min]
+  Toilet[id=T-01, name=Main Plaza Toilet, open=true]
+[OPERATOR] Thunder Coaster is now operated by Sam Lee (Ride Operator)
+Operator of Thunder Coaster is now: Sam Lee
+[OPERATOR] Sam Lee was removed from Thunder Coaster
+Operator after removal: null
+[OPERATOR] Thunder Coaster is now operated by Sam Lee (Ride Operator)
+Show implements Inspectable? false
+Toilet implements Inspectable? true
+[INSPECTION] Sam Lee (Ride Operator) starts inspecting Thunder Coaster [R-01]
+[INSPECTION] Thunder Coaster is now CLOSED for inspection by Sam Lee
+             state while inspecting: Ride Thunder Coaster is CLOSED for inspection (inspections: 0, last outcome: never inspected)
+[INSPECTION] Thunder Coaster passed inspection: Passed by Sam Lee - reopened
+             state after inspection: Ride Thunder Coaster is OPEN (inspections: 1, last outcome: Passed by Sam Lee)
+[INSPECTION] Sam Lee (Ride Operator) starts inspecting Main Plaza Toilet [T-01]
+[INSPECTION] Main Plaza Toilet is now CLOSED for inspection by Sam Lee
+             state while inspecting: Toilet Main Plaza Toilet is CLOSED for inspection (inspections: 0, last outcome: never inspected)
+[INSPECTION] Main Plaza Toilet passed inspection: Passed by Sam Lee - reopened
+             state after inspection: Toilet Main Plaza Toilet is OPEN (inspections: 1, last outcome: Passed by Sam Lee)
+
+==================================================================
+PART 3 - The waiting line
+==================================================================
+[LINE] Alice Chen joined the line for Merry-Go-Round (position 1)
+[LINE] Ben Okafor joined the line for Merry-Go-Round (position 2)
+[LINE] Chloe Martin joined the line for Merry-Go-Round (position 3)
+[LINE] Merry-Go-Round waiting (3):
+        1. Alice Chen (id 1001, age 22)
+        2. Ben Okafor (id 1002, age 19)
+        3. Chloe Martin (id 1003, age 27)
+[LINE] Alice Chen was taken from the front of the line for Merry-Go-Round
+Next visitor to be served was Alice Chen
+[LINE] Merry-Go-Round waiting (2):
+        1. Ben Okafor (id 1002, age 19)
+        2. Chloe Martin (id 1003, age 27)
+[LINE] Ben Okafor was taken from the front of the line for Merry-Go-Round
+[LINE] Chloe Martin was taken from the front of the line for Merry-Go-Round
+[LINE] Merry-Go-Round has no visitors waiting
+
+==================================================================
+PART 4 - The visit history
+==================================================================
+[HISTORY] Ghost House recorded Chloe Martin as served (1 record(s))
+[HISTORY] Ghost House recorded Alice Chen as served (2 record(s))
+[HISTORY] Ghost House recorded Ella Wong as served (3 record(s))
+[HISTORY] Ghost House recorded Ben Okafor as served (4 record(s))
+[HISTORY] Ghost House recorded Alice Chen as served (5 record(s))
+History size: 5
+Has Chloe been served? true
+Has Dev been served? false
+[HISTORY] Ghost House served (5), in service order:
+        1. Chloe Martin (id 1003, age 27)
+        2. Alice Chen (id 1001, age 22)
+        3. Ella Wong (id 1005, age 19)
+        4. Ben Okafor (id 1002, age 19)
+        5. Alice Chen (id 1001, age 22)
+[HISTORY] Ghost House served, ordered by age:
+        1. Ben Okafor (id 1002, age 19)
+        2. Ella Wong (id 1005, age 19)
+        3. Alice Chen (id 1001, age 22)
+        4. Alice Chen (id 1001, age 22)
+        5. Chloe Martin (id 1003, age 27)
+[HISTORY] Ghost House served, ordered by name then age:
+        1. Alice Chen (id 1001, age 22)
+        2. Alice Chen (id 1001, age 22)
+        3. Ben Okafor (id 1002, age 19)
+        4. Chloe Martin (id 1003, age 27)
+        5. Ella Wong (id 1005, age 19)
+
+==================================================================
+PART 5 - Operating an attraction
+==================================================================
+[OPERATOR] Dragon Flight is now operated by Sam Lee (Ride Operator)
+[OPERATOR] Magic of Lights is now operated by Priya Nair (Show Host)
+[LINE] Alice Chen joined the line for Dragon Flight (position 1)
+[LINE] Ben Okafor joined the line for Dragon Flight (position 2)
+[LINE] Chloe Martin joined the line for Dragon Flight (position 3)
+[LINE] Dev Patel joined the line for Magic of Lights (position 1)
+Before any cycle:
+[STATUS] R-04 Dragon Flight | open=true | operator=Sam Lee | waiting=3 | served=0 | cycles=0
+[STATUS] S-02 Magic of Lights | open=true | operator=Priya Nair | waiting=1 | served=0 | cycles=0
+[CYCLE] Dragon Flight ran cycle #1 and served 2 visitor(s): Alice Chen, Ben Okafor
+[CYCLE] Magic of Lights ran cycle #1 and served 1 visitor(s): Dev Patel
+After the first cycles:
+[STATUS] R-04 Dragon Flight | open=true | operator=Sam Lee | waiting=1 | served=2 | cycles=1
+[STATUS] S-02 Magic of Lights | open=true | operator=Priya Nair | waiting=0 | served=1 | cycles=1
+[OPERATOR] Quiet Coaster is now operated by Sam Lee (Ride Operator)
+[CYCLE REFUSED] Quiet Coaster (R-05): nobody is waiting, so there is no one to ride
+[INSPECTION] Dragon Flight is now CLOSED for inspection by Sam Lee
+[CYCLE REFUSED] Dragon Flight (R-04): it is currently closed for inspection
+[INSPECTION] Dragon Flight passed inspection: Passed by Sam Lee - reopened
+[CYCLE] Dragon Flight ran cycle #2 and served 1 visitor(s): Chloe Martin
+[CYCLE] Magic of Lights ran cycle #2 to an empty house (0 visitors served)
+[STATUS] S-02 Magic of Lights | open=true | operator=Priya Nair | waiting=0 | served=1 | cycles=2
+
+==================================================================
+PART 6 - Managing the park
+==================================================================
+[PARK] registered R-10 - Thunder Coaster
+[PARK] registered R-11 - Giant Wheel
+[PARK] registered S-10 - Starlight Parade
+[PARK] cannot register R-10: that identifier is already in use
+[OPERATOR] Thunder Coaster is now operated by Sam Lee (Ride Operator)
+[HISTORY] Thunder Coaster recorded Alice Chen as served (1 record(s))
+[HISTORY] Thunder Coaster recorded Ben Okafor as served (2 record(s))
+[HISTORY] Giant Wheel recorded Alice Chen as served (1 record(s))
+[HISTORY] Giant Wheel recorded Chloe Martin as served (2 record(s))
+[OPERATOR] Starlight Parade is now operated by Priya Nair (Show Host)
+[HISTORY] Starlight Parade recorded Alice Chen as served (1 record(s))
+[HISTORY] Starlight Parade recorded Dev Patel as served (2 record(s))
+[PARK] found R-11 - Giant Wheel (served 2 seat(s))
+Looked up: Ride[id=R-11, name=Giant Wheel, visitorsPerCycle=4, type=Observation Wheel]
+[PARK] no attraction with id R-99
+[PARK] report for Sunny Park (3 attractions)
+        R-11 Giant Wheel: seats served = 2, waiting = 0, cycles = 0
+        R-10 Thunder Coaster: seats served = 2, waiting = 0, cycles = 0
+        S-10 Starlight Parade: seats served = 2, waiting = 0, cycles = 0
+        distinct visitors served across the park: 4
+Distinct visitors: 4
+  distinct: Dev Patel (id 1004)
+  distinct: Chloe Martin (id 1003)
+  distinct: Ben Okafor (id 1002)
+  distinct: Alice Chen (id 1001)
+
+==================================================================
+PART 7 - Backing up and restoring the park
+==================================================================
+[PARK] registered R-20 - Log Flume
+[PARK] registered S-20 - Circus Night
+[OPERATOR] Log Flume is now operated by Sam Lee (Ride Operator)
+[LINE] Alice Chen joined the line for Log Flume (position 1)
+[LINE] Ben Okafor joined the line for Log Flume (position 2)
+[HISTORY] Log Flume recorded Chloe Martin as served (1 record(s))
+[HISTORY] Log Flume recorded Dev Patel as served (2 record(s))
+[OPERATOR] Circus Night is now operated by Priya Nair (Show Host)
+[LINE] Ella Wong joined the line for Circus Night (position 1)
+[HISTORY] Circus Night recorded Alice Chen as served (1 record(s))
+Park before saving:
+[PARK] report for Backup Park (2 attractions)
+        R-20 Log Flume: seats served = 2, waiting = 2, cycles = 0
+        S-20 Circus Night: seats served = 1, waiting = 1, cycles = 0
+        distinct visitors served across the park: 3
+[FILE] removing the file left by an earlier run
+[FILE] name=A2-park-data.csv, absolutePath=C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\A2-sample\A2-park-data.csv, exists=false, directory=false, readable=false, length=0 bytes
+[FILE] A2-park-data.csv does not exist at C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\A2-sample\A2-park-data.csv
+File readable before saving? false
+[SAVE] wrote 2 attraction(s) to C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\A2-sample\A2-park-data.csv
+[FILE] name=A2-park-data.csv, absolutePath=C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\A2-sample\A2-park-data.csv, exists=true, directory=false, readable=true, length=500 bytes
+File readable after saving? true
+Loading the file into a fresh park...
+[PARK] registered R-20 - Log Flume
+[OPERATOR] Log Flume is now operated by Sam Lee (Ride Operator)
+[LINE] Alice Chen joined the line for Log Flume (position 1)
+[LINE] Ben Okafor joined the line for Log Flume (position 2)
+[HISTORY] Log Flume recorded Chloe Martin as served (1 record(s))
+[HISTORY] Log Flume recorded Dev Patel as served (2 record(s))
+[PARK] registered S-20 - Circus Night
+[OPERATOR] Circus Night is now operated by Priya Nair (Show Host)
+[LINE] Ella Wong joined the line for Circus Night (position 1)
+[HISTORY] Circus Night recorded Alice Chen as served (1 record(s))
+[LOAD] restored 2 attraction(s) from A2-park-data.csv
+Restored park:
+[PARK] report for Backup Park (2 attractions)
+        R-20 Log Flume: seats served = 2, waiting = 2, cycles = 0
+        S-20 Circus Night: seats served = 1, waiting = 1, cycles = 0
+        distinct visitors served across the park: 3
+Comparing original and restored attractions:
+[PARK] found R-20 - Log Flume (served 2 seat(s))
+  R-20 restored correctly: true
+[PARK] found S-20 - Circus Night (served 1 seat(s))
+  S-20 restored correctly: true
+[SAVE] wrote a corrupted test file to A2-park-corrupt.csv
+[LOAD] corrupt file rejected: 6 problem(s) found in A2-park-corrupt.csv
+        - line 2: record appears before any ATTRACTION record
+        - line 3: RIDE record needs 6 values but found 5
+        - line 4: SHOW record needs 7 values but found 5
+        - line 8: QUEUE record needs 6 values but found 2
+        - line 10: unknown record type: ALIEN
+        - line 11: For input string: "not-a-number"
+[LOAD] all-or-nothing: nothing was returned, so no partial park escapes
+[FILE] A2-park-does-not-exist.csv does not exist at C:\Users\Lenovo\Documents\deepseek-harness\default-workspace\A2-sample\A2-park-does-not-exist.csv
+[LOAD] missing file handled: cannot load the park from A2-park-does-not-exist.csv: the file is missing, not a file, or unreadable
+[LOAD] carrying on with a new empty park
+[SAVE] saving into a missing folder reported: FileNotFoundException
+
+==================================================================
+PART 8 - Running the park concurrently
+==================================================================
+[PARK] registered R-30 - Comet Coaster
+[PARK] registered R-31 - Tea Cups
+[PARK] registered S-30 - Acrobat Show
+[OPERATOR] Comet Coaster is now operated by Sam Lee (Ride Operator)
+[OPERATOR] Tea Cups is now operated by Sam Lee (Ride Operator)
+[OPERATOR] Acrobat Show is now operated by Priya Nair (Show Host)
+[LINE] Comet Guest 0 joined the line for Comet Coaster (position 1)
+[LINE] Comet Guest 1 joined the line for Comet Coaster (position 2)
+[LINE] Comet Guest 2 joined the line for Comet Coaster (position 3)
+[LINE] Comet Guest 3 joined the line for Comet Coaster (position 4)
+[LINE] Comet Guest 4 joined the line for Comet Coaster (position 5)
+[LINE] Comet Guest 5 joined the line for Comet Coaster (position 6)
+[LINE] Tea Guest 0 joined the line for Tea Cups (position 1)
+[LINE] Tea Guest 1 joined the line for Tea Cups (position 2)
+[LINE] Tea Guest 2 joined the line for Tea Cups (position 3)
+[LINE] Tea Guest 3 joined the line for Tea Cups (position 4)
+[LINE] Tea Guest 4 joined the line for Tea Cups (position 5)
+[LINE] Show Guest 0 joined the line for Acrobat Show (position 1)
+[LINE] Show Guest 1 joined the line for Acrobat Show (position 2)
+[LINE] Show Guest 2 joined the line for Acrobat Show (position 3)
+[LINE] Show Guest 3 joined the line for Acrobat Show (position 4)
+[CONCURRENCY] CPU cores available: 24, worker threads in the pool: 3
+[THREAD] pool-1-thread-2 started Tea Cups
+[THREAD] pool-1-thread-1 started Acrobat Show
+[THREAD] pool-1-thread-3 started Comet Coaster
+[CYCLE] Tea Cups ran cycle #1 and served 3 visitor(s): Tea Guest 0, Tea Guest 1, Tea Guest 2
+[CYCLE] Acrobat Show ran cycle #1 and served 2 visitor(s): Show Guest 0, Show Guest 1
+[CYCLE] Comet Coaster ran cycle #1 and served 2 visitor(s): Comet Guest 0, Comet Guest 1
+[CYCLE] Acrobat Show ran cycle #2 and served 2 visitor(s): Show Guest 2, Show Guest 3
+[CYCLE] Comet Coaster ran cycle #2 and served 2 visitor(s): Comet Guest 2, Comet Guest 3
+[CYCLE] Tea Cups ran cycle #2 and served 2 visitor(s): Tea Guest 3, Tea Guest 4
+[CYCLE] Acrobat Show ran cycle #3 to an empty house (0 visitors served)
+[CYCLE REFUSED] Tea Cups (R-31): nobody is waiting, so there is no one to ride
+[CYCLE] Comet Coaster ran cycle #3 and served 2 visitor(s): Comet Guest 4, Comet Guest 5
+[CYCLE] Acrobat Show ran cycle #4 to an empty house (0 visitors served)
+[CYCLE REFUSED] Tea Cups (R-31): nobody is waiting, so there is no one to ride
+[CYCLE REFUSED] Comet Coaster (R-30): nobody is waiting, so there is no one to ride
+[THREAD] pool-1-thread-1 finished Acrobat Show
+[THREAD] pool-1-thread-2 finished Tea Cups
+[THREAD] pool-1-thread-3 finished Comet Coaster
+[CONCURRENCY] every task finished: true
+[CONCURRENCY] shared tally          : 15
+[CONCURRENCY] seats recorded by park : 15
+[CONCURRENCY] totals agree           : true
+[PARK] report for Busy Park (3 attractions)
+        S-30 Acrobat Show: seats served = 4, waiting = 0, cycles = 4
+        R-31 Tea Cups: seats served = 5, waiting = 0, cycles = 2
+        R-30 Comet Coaster: seats served = 6, waiting = 0, cycles = 3
+        distinct visitors served across the park: 15
+
+==================================================================
+END OF DEMONSTRATION
+==================================================================

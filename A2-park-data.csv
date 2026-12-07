@@ -1,0 +1,12 @@
+# PROG2004 A2 park backup
+PARK,Backup Park
+ATTRACTION,RIDE,R-20,Log Flume,Water Ride,2
+OPERATOR,3001,Sam Lee,34,Ride Operator
+QUEUE,1001,Alice Chen,22,General Admission,0
+QUEUE,1002,Ben Okafor,19,Student,178
+HISTORY,1003,Chloe Martin,27,General Admission,0
+HISTORY,1004,Dev Patel,35,General Admission,0
+ATTRACTION,SHOW,S-20,Circus Night,The Flying Fleet,30,2
+OPERATOR,3002,Priya Nair,29,Show Host
+QUEUE,1005,Ella Wong,19,General Admission,0
+HISTORY,1001,Alice Chen,22,General Admission,0
